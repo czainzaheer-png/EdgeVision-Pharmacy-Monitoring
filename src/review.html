@@ -1,0 +1,81 @@
+<style>
+:host{display:block}
+*{box-sizing:border-box}
+.ev-review{--ink:#142a40;--muted:#667b8c;--line:#dae5ec;--teal:#087c74;color:var(--ink);font:14px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;display:grid;grid-template-columns:minmax(0,1.75fr) minmax(290px,1fr);gap:18px;align-items:start}
+.ev-review .ev-view,.ev-review .ev-panel{border:1px solid var(--line);border-radius:15px;background:#fff;overflow:hidden;box-shadow:0 3px 14px #102a4308}
+.ev-review .ev-header{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;gap:12px;border-bottom:1px solid var(--line)}
+.ev-review .ev-header strong{font-size:15px;font-weight:720}
+.ev-review .ev-kicker{font-size:11px;letter-spacing:.11em;text-transform:uppercase;font-weight:740;color:var(--muted)}
+.ev-review .ev-chip{display:inline-flex;align-items:center;gap:5px;background:#e8f5f2;color:#086e64;border-radius:99px;padding:4px 10px;font-size:11px;font-weight:700;white-space:nowrap}
+.ev-review .ev-dot{width:7px;height:7px;border-radius:50%;background:#13a58e}
+.ev-review video{display:block;width:100%;aspect-ratio:16/9;max-height:62vh;background:#081725;object-fit:contain}
+.ev-review .ev-foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;background:#102a43;color:#eaf6fb;padding:12px 16px;font:12px/1.45 system-ui;font-variant-numeric:tabular-nums}
+.ev-review .ev-status{padding:15px 16px 18px}
+.ev-review #state{font-size:13px;line-height:1.45;font-weight:650;margin:7px 0 2px;overflow-wrap:anywhere}
+.ev-review #detail{font-size:12px;color:var(--muted);overflow-wrap:anywhere;min-height:18px}
+.ev-review #error{font-size:13px;color:#b42318;font-weight:600;overflow-wrap:anywhere}
+.ev-review .ev-track{height:7px;border-radius:99px;background:#e7eef3;overflow:hidden}
+.ev-review #analysis-fill{height:100%;background:#088e80;width:0%;transition:width .25s ease}
+.ev-review .ev-progress-label{display:flex;justify-content:space-between;gap:10px;font-size:12px;color:var(--muted);margin:8px 0}
+.ev-review .ev-panel .ev-header{background:#f6f9fb}
+.ev-review .ev-body{padding:16px}
+.ev-review output{display:block;font-size:25px;font-weight:760;line-height:1.28;overflow-wrap:anywhere;margin:3px 0 5px}
+.ev-review output[data-kind="incident"]{color:#ad3623}
+.ev-review output[data-kind="normal"]{color:#087c74}
+.ev-review output[data-kind="waiting"]{color:#647889;font-size:21px}
+.ev-review #confidence{font-size:13px;font-variant-numeric:tabular-nums;font-weight:650}
+.ev-review #window{font-size:12px;color:var(--muted);margin:5px 0 0}
+.ev-review #reason{font-size:12px;color:var(--muted);margin:5px 0 14px;min-height:18px}
+.ev-review .ev-scores{display:grid;gap:9px;margin:10px 0 17px}
+.ev-review .ev-score-label{display:flex;justify-content:space-between;gap:10px;font-size:12px;font-variant-numeric:tabular-nums;margin-bottom:3px;color:#41566a}
+.ev-review .ev-score-label b{font-weight:700;color:var(--ink)}
+.ev-review .ev-score-fill{height:5px;background:#7796a8;width:0%;border-radius:99px}
+.ev-review .ev-score-fill.best{background:#087c74}
+.ev-review .ev-score-fill.best.incident{background:#cb5c3b}
+.ev-review .ev-history-head{display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--line);padding-top:12px}
+.ev-review #alert-count{background:#e9eff4;color:#30475a;font-size:11px;font-weight:700;padding:3px 8px;border-radius:99px}
+.ev-review #history{max-height:235px;overflow:auto;margin-top:9px;color:var(--muted);font-size:12px}
+.ev-review .ev-alert{display:flex;justify-content:space-between;align-items:center;text-align:left;gap:8px;width:100%;cursor:pointer;background:#fff6ed;border:1px solid #f2dfcc;border-radius:8px;color:#943b21;font:inherit;padding:9px;margin-bottom:6px}
+.ev-review .ev-alert:hover,.ev-review .ev-alert:focus-visible{background:#ffead9;outline:2px solid #d87f54}
+.ev-review .ev-alert em{font-style:normal;font-size:11px}
+.ev-review .ev-video{position:relative;background:#081725}
+.ev-review #boxes{position:absolute;inset:0;pointer-events:none}
+.ev-review .ev-person-box{position:absolute;border:2px solid #3bf4a8;border-radius:3px}
+.ev-review .ev-person-box b{position:absolute;top:0;left:0;background:#075c47;color:white;font-size:10px;padding:2px 4px;white-space:nowrap}
+.ev-review .ev-actions{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 12px}
+.ev-review .ev-action{cursor:pointer;padding:8px 11px;border:1px solid #087c74;border-radius:8px;color:#fff;background:#087c74;font:600 12px system-ui}
+.ev-review .ev-action.secondary{color:#087c74;background:white}
+.ev-review .ev-action:disabled{opacity:.45;cursor:default}
+.ev-review .ev-people{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:14px;display:flex;justify-content:space-between;gap:12px;background:#f4faf9}
+.ev-review #people-count{font-size:26px;font-weight:750;color:#087c74;font-variant-numeric:tabular-nums}
+.ev-review #people-detail,.ev-review #people-sample,.ev-review #latest{font-size:12px;color:var(--muted);overflow-wrap:anywhere}
+.ev-review #latest{padding:9px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:8px 0 12px}
+@media(max-width:880px){.ev-review{grid-template-columns:1fr}.ev-review video{max-height:55vh}}
+</style>
+<div class="ev-review review">
+  <section class="ev-view" aria-label="Recording player">
+    <div class="ev-header"><strong>CCTV recording</strong><span class="ev-chip"><i class="ev-dot"></i> Local playback</span></div>
+    <div class="ev-video"><video controls playsinline preload="metadata" aria-label="CCTV recording"></video><div id="boxes" aria-hidden="true"></div></div>
+    <div class="ev-foot"><span id="clock">00:00.00</span><span id="count">Model windows 0</span><span id="video-duration">Duration —</span></div>
+    <div class="ev-status">
+      <div class="ev-kicker">Video analysis</div>
+      <div class="ev-progress-label"><span id="progress">Preparing</span><span id="analysis-time">—</span></div>
+      <div class="ev-track"><div id="analysis-fill"></div></div>
+      <div id="state" aria-live="polite"></div><div id="detail"></div><div id="play-hint" style="font-size:12px;color:var(--muted);margin-top:4px"></div><div class="ev-actions"><button type="button" class="ev-action secondary" id="jump">Jump to latest result</button></div><div id="error" role="alert"></div>
+    </div>
+  </section>
+  <aside class="ev-panel" aria-label="Incident panel">
+    <div class="ev-header"><strong>Incident detection</strong><span class="ev-kicker">AI review</span></div>
+    <div class="ev-body">
+      <div class="ev-people"><div><div class="ev-kicker">People visible</div><div id="people-count">—</div></div><div><div id="people-sample"></div><div id="people-detail">Waiting for person detector</div></div></div><div id="activity-heading" class="ev-kicker">Current video moment</div>
+      <output id="activity" data-kind="waiting">Awaiting analysis</output>
+      <div id="confidence">Top score —</div>
+      <div id="window"></div>
+      <div id="reason"></div>
+      <div id="latest">Latest analyzed result —</div><div id="sync-status" class="ev-kicker"></div><div class="ev-kicker">Class scores</div>
+      <div id="scores" class="ev-scores"></div>
+      <div class="ev-history-head"><strong>Incident suggestions</strong><span id="candidate-count">0</span></div><div id="candidates" style="max-height:180px;overflow:auto;margin:8px 0;color:var(--muted)">Waiting for model results</div><div class="ev-history-head"><strong>Incident alerts</strong><span id="alert-count">0</span></div>
+      <div id="history">No alerts yet</div>
+    </div>
+  </aside>
+</div>

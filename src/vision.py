@@ -7,7 +7,8 @@ from functools import lru_cache
 def model():
     import onnxruntime as ort
     opts = ort.SessionOptions()
-    opts.intra_op_num_threads = 3
+    opts.intra_op_num_threads = 2
+    opts.add_session_config_entry("session.intra_op.allow_spinning", "0")
     return ort.InferenceSession("assets/person.onnx", opts, providers=["CPUExecutionProvider"])
 
 def detect(frame, threshold=.4):
